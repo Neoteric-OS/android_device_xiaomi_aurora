@@ -14,15 +14,20 @@
         android:key="edgesuppression_enable"
         android:title="@string/edgesuppression_enable_name" />
 
-    <!-- Value is the suppressed edge width in touch-panel pixels; range matches
-         custom_suppression in the stock edge_suppression_config.xml. -->
-    <SeekBarPreference
-        android:defaultValue="50"
-        android:dependency="edgesuppression_enable"
-        android:key="edgesuppression_width"
-        android:max="80"
-        android:title="@string/edgesuppression_width_name"
-        app:min="10"
-        app:showSeekBarValue="true" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="edgesuppression_width_category">
+
+        <!-- Value is the suppressed edge width in touch-panel pixels; range matches
+             custom_suppression in the stock edge_suppression_config.xml. -->
+        <com.android.settingslib.widget.SliderPreference
+            android:defaultValue="50"
+            android:dependency="edgesuppression_enable"
+            android:key="edgesuppression_width"
+            android:max="80"
+            android:title="@string/edgesuppression_width_name"
+            app:min="10"
+            app:showSeekBarValue="true" />
+
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>

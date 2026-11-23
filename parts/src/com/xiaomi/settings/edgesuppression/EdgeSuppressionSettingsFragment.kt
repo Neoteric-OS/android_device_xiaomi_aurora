@@ -17,14 +17,14 @@ import android.view.WindowManager
 import android.widget.CompoundButton
 import android.widget.FrameLayout
 import androidx.preference.Preference
-import androidx.preference.PreferenceFragment
 import androidx.preference.PreferenceManager
-import androidx.preference.SeekBarPreference
 import com.android.settingslib.widget.MainSwitchPreference
+import com.android.settingslib.widget.SettingsBasePreferenceFragment
+import com.android.settingslib.widget.SliderPreference
 import com.xiaomi.settings.R
 
 class EdgeSuppressionSettingsFragment :
-    PreferenceFragment(),
+    SettingsBasePreferenceFragment(),
     Preference.OnPreferenceChangeListener,
     CompoundButton.OnCheckedChangeListener {
 
@@ -32,7 +32,7 @@ class EdgeSuppressionSettingsFragment :
     private lateinit var sharedPreferences: SharedPreferences
 
     private var switchBar: MainSwitchPreference? = null
-    private var widthPreference: SeekBarPreference? = null
+    private var widthPreference: SliderPreference? = null
 
     private var leftView: View? = null
     private var rightView: View? = null
@@ -51,10 +51,10 @@ class EdgeSuppressionSettingsFragment :
 
         addPreferencesFromResource(R.xml.settings_edgesuppression)
 
-        switchBar = findPreference(EdgeSuppressionManager.KEY_ENABLE) as? MainSwitchPreference
+        switchBar = findPreference<MainSwitchPreference>(EdgeSuppressionManager.KEY_ENABLE)
         switchBar?.addOnSwitchChangeListener(this)
 
-        widthPreference = findPreference(EdgeSuppressionManager.KEY_WIDTH) as? SeekBarPreference
+        widthPreference = findPreference<SliderPreference>(EdgeSuppressionManager.KEY_WIDTH)
         widthPreference?.apply {
             setUpdatesContinuously(true)
             onPreferenceChangeListener = this@EdgeSuppressionSettingsFragment
